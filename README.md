@@ -1,57 +1,45 @@
-# GitHub Profile README Generator
+# Jekyll Last Modified
 
-A Python CLI tool to generate a GitHub profile README markdown easily.
-
-## Features
-
-- Simple command-line interface
-- Customizable sections: bio, location, website, twitter, GitHub link
-- Add technologies and projects
-- Output to file or stdout
+A Jekyll plugin to display the last modified date for posts and pages.
 
 ## Installation
 
-```bash
-pip install github-profile-readme-gen
+Add this line to your Jekyll site's `Gemfile`:
+
+```ruby
+gem 'jekyll-last-modified'
 ```
+
+And then execute:
+
+    $ bundle
+
+Or install it yourself as:
+
+    $ gem install jekyll-last-modified
 
 ## Usage
 
-```bash
-github-readme-gen USERNAME [options]
+In your templates, use the `last_modified_date` filter on any `Page` or `Document`:
+
+```liquid
+<!-- Returns the last modified time as a Time object -->
+{{ page | last_modified_date }}
+
+<!-- Returns the last modified time formatted as a string -->
+{{ page | last_modified_date: "%Y-%m-%d" }}
 ```
 
-### Options
+## Development
 
-- `-b, --bio TEXT`           Short bio (default: "")
-- `-l, --location TEXT`      Location (default: "")
-- `-w, --website TEXT`       Personal website (default: "")
-- `-t, --twitter TEXT`       Twitter handle (without @) (default: "")
-- `-g, --github-link TEXT`   GitHub profile link (default: "")
-- `--technologies TECH [TECH ...]`  List of technologies (default: [])
-- `--projects PROJECT [PROJECT ...]` List of projects (default: [])
-- `-o, --output FILE`        Output file (default: stdout)
+After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
-### Example
+To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
 
-```bash
-github-readme-gen brucestudios \
-    --bio "Passionate developer and open source enthusiast" \
-    --location "Shanghai, China" \
-    --website "https://brucestudios.github.io" \
-    --twitter brucestudios \
-    --github-link https://github.com/brucestudios \
-    --technologies Python JavaScript Jekyll \
-    --projects "Awesome Jekyll CLI" "OpenClaw Assistant" \
-    --output README.md
-```
+## Contributing
 
-This will generate a README.md file with the provided information.
+Bug reports and pull requests are welcome on GitHub at https://github.com/brucestudios/jekyll-last-modified. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-Bruce Fang (henshao.fang@outlook.com)
+The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
